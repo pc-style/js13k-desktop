@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Shadow Pounce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="ui">
+    <div>Lives: <span id="lives"></span></div>
+    <div>Score: <span id="score">0</span></div>
+    <div>Combo: <span id="combo">x1</span></div>
+    <div>Stealth: <span id="stealth">100</span>%</div>
+    <div style="font-size:12px;margin-top:5px">Level <span id="level">1</span> - <span id="levelName">Midnight Garden</span></div>
+  </div>
+  <div id="instructions">
+    Move: Mouse | Pounce: Click | Stealth Mode: Hold Space | Nine lives to catch all prey!
+  </div>
+
+  <div id="modal" class="hidden">
+    <h1 id="modal-title"></h1>
+    <p id="modal-score"></p>
+    <button id="modal-button"></button>
+  </div>
+
+  <div id="level-select" class="hidden">
+    <h1>Select a Level</h1>
+    <div id="level-grid"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

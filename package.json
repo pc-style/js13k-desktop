@@ -1,0 +1,33 @@
+{
+  "name": "js13k-game",
+  "version": "1.0.0",
+  "description": "JS13K Game Jam Entry",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "size": "du -h *.html *.css *.js 2>/dev/null || echo 'No files found'",
+    "zip": "zip -r9 game.zip index.html *.css *.js && ls -la game.zip",
+    "minify-js": "npx terser game.js -c -m -o game.min.js",
+    "minify-css": "npx clean-css-cli style.css -o game.min.css",
+    "build": "npm run minify-js && npm run minify-css && echo 'Build complete!'",
+    "clean": "rm -f *.min.js *.min.css game.zip",
+    "stats": "echo 'File count:' && find . -name '*.html' -o -name '*.css' -o -name '*.js' | grep -v node_modules | wc -l && echo 'Gzipped size:' && cat *.html *.css *.js 2>/dev/null | gzip -c | wc -c && echo 'bytes'",
+    "watch": "npx chokidar '*.html' '*.css' '*.js' -c 'npm run stats'",
+    "setup-mcp": "bash .gemini/mcp-setup.sh"
+  },
+  "keywords": [
+    "js13k",
+    "game",
+    "javascript",
+    "html5",
+    "canvas",
+    "webgl"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "terser": "^5.0.0",
+    "clean-css-cli": "^5.0.0",
+    "chokidar-cli": "^3.0.0"
+  }
+}
