@@ -1,3 +1,4 @@
 .gemini
 .env
-GEMINI.MD
+GEMINI.md
+venv/
